@@ -1,0 +1,9 @@
+# In comments: the versions that produced the files in results/
+lizard>=1.17            # 1.26.2
+matplotlib>=3.7         # 3.11.2
+networkx>=3.0           # 3.7
+numpy>=1.26             # 2.5.3
+pandas>=2.0             # 3.0.5
+scipy>=1.11             # 1.18.1
+tree-sitter>=0.25       # 0.27.0
+tree-sitter-dart>=0.1   # 0.1.0

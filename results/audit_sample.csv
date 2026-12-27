@@ -1,0 +1,41 @@
+app,tag,source,target,name,line,verdict
+Thunder,0.9.0,lib/src/core/shell/session_scope.dart,lib/src/core/domain/models/account.dart,Account,final Account account;,correct
+Thunder,0.9.0,lib/src/features/user/presentation/widgets/user_information.dart,lib/src/features/feed/domain/enums/feed_type.dart,FeedType,"onTap: () => navigateToFeedPage(launchContext, account: account, feedType: FeedType.community, communityId: community.id),",correct
+Thunder,0.9.0,lib/src/features/instance/presentation/widgets/instance_information.dart,lib/packages/ui/src/widgets/layout/thunder_divider.dart,ThunderDivider,"const ThunderDivider(sliver: false, padding: false),",correct
+Thunder,0.9.0,lib/src/core/navigation/navigation_settings.dart,lib/src/features/settings/presentation/pages/appearance/comment_appearance_settings_page.dart,CommentAppearanceSettingsPage,"SETTINGS_APPEARANCE_COMMENTS_PAGE => CommentAppearanceSettingsPage(settingToHighlight: settingToHighlight ?? setting),",correct
+Thunder,0.9.0,lib/src/core/app/bloc_factories.dart,lib/src/features/user/presentation/state/user_blocks_cubit.dart,UserBlocksCubit,UserBlocksCubit createUserBlocksCubit(Account account) {,correct
+Thunder,0.9.0,lib/src/features/post/presentation/widgets/post_page_app_bar.dart,lib/packages/ui/src/widgets/pickers/thunder_bottom_sheet_list_picker.dart,ThunderListPickerItem,ThunderListPickerItem<CommentSortType>? commentSortTypeItem = getCommentSortTypeItems().firstWhereOrNull((item) => item.payload == state.commentSortType);,correct
+Thunder,0.9.0,lib/src/features/community/presentation/widgets/post_card_view_comfortable.dart,lib/src/core/domain/enums/feed_list_type.dart,FeedListType,final FeedListType? feedListType;,correct
+Thunder,0.9.0,lib/src/features/settings/presentation/pages/behavior/fab_settings_page.dart,lib/src/features/feed/application/state/fab_preferences_cubit.dart,FabPreferencesCubit,context.read<FabPreferencesCubit>().reload();,correct
+Thunder,0.9.0,lib/src/features/feed/presentation/widgets/feed_header_sliver.dart,lib/src/features/community/presentation/widgets/community_header/community_header.dart,CommunityHeader,"if (community != null && feedType == FeedType.community) CommunityHeader(community: community!, instance: communityInstance, moderators: communityModerators, co",correct
+Thunder,0.9.0,lib/src/features/post/presentation/widgets/post_body/post_body_title.dart,lib/src/features/settings/application/state/theme_preferences_cubit/theme_preferences_cubit.dart,ThemePreferencesCubit,"final titleFontSizeScale = context.select<ThemePreferencesCubit, FontScale>((cubit) => cubit.state.titleFontSizeScale);",correct
+Thunder,0.9.0,lib/src/features/user/presentation/widgets/user_action_bottom_sheet.dart,lib/packages/ui/src/widgets/actions/thunder_bottom_sheet_action.dart,ThunderBottomSheetAction,"...userActions.map<Widget>((userPostAction) => ThunderBottomSheetAction(leading: Icon(userPostAction.icon), title: userPostAction.name, onTap: () => performActi",correct
+Thunder,0.9.0,lib/src/features/settings/presentation/pages/behavior/general_settings_page.dart,lib/src/core/persistence/database/database_utils.dart,exportDatabase,"title: l10n.exportDatabase,",correct
+Thunder,0.9.0,lib/src/features/comment/data/repositories/comment_repository.dart,lib/src/core/domain/models/account.dart,Account,final Account account;,correct
+Thunder,0.9.0,lib/src/features/feed/presentation/widgets/feed_fab_action_config.dart,lib/src/features/feed/presentation/state/feed_bloc.dart,FeedStatus,"required FeedStatus status,",correct
+Thunder,0.9.0,lib/src/features/comment/application/state/comment_preferences_cubit.dart,lib/src/core/config/app_constants.dart,DEFAULT_COMMENT_SORT_TYPE,final defaultCommentSortType = _preferences.getLocalSetting(LocalSettings.defaultCommentSortType) ?? DEFAULT_COMMENT_SORT_TYPE.name;,correct
+Thunder,0.9.0,lib/src/features/feed/presentation/pages/feed_page.dart,lib/src/core/domain/enums/feed_list_type.dart,FeedListType,final FeedListType? feedListType;,correct
+Thunder,0.9.0,lib/src/features/post/presentation/widgets/create_post/community_selector.dart,lib/src/core/domain/models/thunder_community.dart,ThunderCommunity,final ThunderCommunity? community;,correct
+Thunder,0.9.0,lib/src/features/account/presentation/widgets/profile_modal_body.dart,lib/src/core/app/bloc_factories.dart,createProfileModalCubit,"create: (_) => createProfileModalCubit(quickSelectMode: widget.quickSelectMode)..load(),",correct
+Thunder,0.9.0,lib/src/features/community/presentation/widgets/community_header/community_header.dart,lib/src/core/domain/enums/font_scale.dart,FontScale,double iconSize = 16.0 * FontScale.base.textScaleFactor;,correct
+Thunder,0.9.0,lib/src/features/community/presentation/widgets/community_information.dart,lib/packages/ui/src/widgets/layout/thunder_section_header.dart,ThunderSectionHeader,"ThunderSectionHeader(title: l10n.information, variant: ThunderSectionHeaderVariant.sidebar),",correct
+Hacki,v3.8.2,lib/screens/widgets/custom_described_feature_overlay.dart,lib/styles/dimens.dart,TextDimens,"fontSize: TextDimens.pt16,",correct
+Hacki,v3.8.2,lib/screens/settings/settings_screen.dart,lib/repositories/history_repository.dart,HistoryRepository,locator.get<HistoryRepository>().clearAllReadStoryIds();,correct
+Hacki,v3.8.2,lib/cubits/comments/comments_cubit.dart,lib/models/status.dart,Status,"inThreadSearchStatus: Status.inProgress,",correct
+Hacki,v3.8.2,lib/screens/settings/widgets/text_scale_factor_settings.dart,lib/cubits/preference/preference_cubit.dart,PreferenceCubit,"return BlocBuilder<PreferenceCubit, PreferenceState>(",correct
+Hacki,v3.8.2,lib/screens/widgets/centered_text.dart,lib/styles/dimens.dart,Dimens,"padding: const EdgeInsets.only(bottom: Dimens.pt12),",correct
+Hacki,v3.8.2,lib/screens/item/item_screen.dart,lib/models/item/comment.dart,Comment,final List<Comment>? targetComments;,correct
+Hacki,v3.8.2,lib/screens/home/home_screen.dart,lib/screens/widgets/stories_list_view.dart,StoriesListView,StoriesListView(,correct
+Hacki,v3.8.2,lib/cubits/comments/comments_cubit.dart,lib/extensions/context_extension.dart,showSnackBar,rootContext.showSnackBar(,correct
+Hacki,v3.8.2,lib/repositories/hacker_news_web_repository.dart,lib/models/item/comment.dart,Comment,Stream<Comment> fetchCommentsStream(Item item) async* {,correct
+Hacki,v3.8.2,lib/screens/widgets/offline_banner.dart,lib/services/web_analyzer.dart,WebAnalyzer,WebAnalyzer.cacheMap.clear();,correct
+Hacki,v3.8.2,lib/screens/submit/submit_screen.dart,lib/extensions/string_extension.dart,isNullOrEmpty,if (state.text.isNullOrEmpty &&,correct
+Hacki,v3.8.2,lib/repositories/hacker_news_web_repository.dart,lib/models/item/item.dart,Item,Stream<Comment> fetchCommentsStream(Item item) async* {,correct
+Hacki,v3.8.2,lib/screens/item/widgets/main_view.dart,lib/screens/widgets/offline_banner.dart,OfflineBanner,"child: OfflineBanner(),",correct
+Hacki,v3.8.2,lib/screens/profile/profile_screen.dart,lib/models/item/item.dart,Item,return ItemsListView<Item>(,correct
+Hacki,v3.8.2,lib/models/preference.dart,lib/models/font.dart,Font,static final int _fontDefaultValue = Font.robotoSlab.index;,correct
+Hacki,v3.8.2,lib/cubits/tab/tab_cubit.dart,lib/models/story_type.dart,StoryType,StreamSubscription<List<StoryType>>? _tabsSubscription;,correct
+Hacki,v3.8.2,lib/screens/widgets/items_list_view.dart,lib/styles/theme.dart,metadataColor,"color: Theme.of(context).metadataColor,",correct
+Hacki,v3.8.2,lib/screens/item/item_screen.dart,lib/extensions/item_action_mixin.dart,ItemActionMixin,"with RouteAware, ItemActionMixin {",correct
+Hacki,v3.8.2,lib/screens/item/item_screen.dart,lib/screens/item/widgets/custom_app_bar.dart,CustomAppBar,child: CustomAppBar(,correct
+Hacki,v3.8.2,lib/main.dart,lib/styles/theme.dart,AppTheme,: AppTheme.theme(,correct

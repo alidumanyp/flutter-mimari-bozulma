@@ -1,0 +1,8 @@
+variant,intervals,cyclic_more,p_below_05,cliff_median,fan_out_partial,fan_out_positive,complexity_partial
+main analysis,31,30,27,0.4764,0.2729,30,0.0291
+outcome: changed lines,31,30,27,0.4434,0.2248,29,0.0263
+raw import graph,31,30,27,0.4369,0.2879,30,-0.0116
+bulk commit limit 10%,31,30,27,0.3672,0.2439,29,0.0177
+no bulk commit limit,31,30,27,0.4995,0.3061,31,-0.0112
+5 dates per app,20,20,18,0.5447,0.3047,20,0.0131
+12 dates per app,44,42,36,0.4124,0.2504,40,-0.0153
