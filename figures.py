@@ -1,4 +1,4 @@
-"""Draw the report figures from the result files.
+"""Draw the report figures and the README image from the result files.
 
 Usage: python3 figures.py <repos_dir> <results_dir> <figure_dir>      (needs Graphviz: sfdp)
 """
@@ -47,11 +47,15 @@ def graph(app, tag):
     return build_graph(src, root, pkg, read_many(repo, tag, gen) if gen else {})[1]
 
 
-def wger():
+def wger_layout():
     A, B = graph("wger", "1.8.2"), graph("wger", "1.9.0"); U = nx.compose(A, B); idx = {n: i for i, n in enumerate(sorted(U))}
     dot = "graph{overlap=prism;K=.7;repulsiveforce=1.6;node[shape=point,width=.12];" + "".join(f"{idx[a]}--{idx[b]};" for a, b in U.edges) + "}"
     out = subprocess.run(["sfdp", "-Tplain"], input=dot, capture_output=True, text=True, check=True).stdout
     P = {int(l.split()[1]): tuple(map(float, l.split()[2:4])) for l in out.splitlines() if l.startswith("node")}
+    return A, B, idx, P
+
+
+def wger(A, B, idx, P):
     f, axs = plt.subplots(1, 2, figsize=(7.1, 2.75))
     for ax, G, tag in ((axs[0], A, "1.8.2"), (axs[1], B, "1.9.0")):
         big = max(nx.strongly_connected_components(G), key=len); xy = lambda n: P.get(idx[n], (0, 0))
@@ -70,4 +74,30 @@ def wger():
     f.subplots_adjust(wspace=.02, left=0, right=1, top=.92, bottom=0); f.savefig(f"{fig}/wger.pdf", bbox_inches="tight", pad_inches=.02); plt.close(f)
 
 
-cycles(); effects(); wger()
+def readme(A, B, idx, P):
+    ground, line, dot, hot = "#064a50", "#4f8587", "#9fd3d1", "#ffb52e"
+    with plt.rc_context({"font.family": "sans-serif", "font.sans-serif": ["Inter", "Helvetica Neue", "Arial", "DejaVu Sans"]}):
+        f, axs = plt.subplots(1, 2, figsize=(10, 4.7), facecolor=ground)
+        f.subplots_adjust(wspace=.08, left=.05, right=.97, top=.82, bottom=.04)
+        for ax, G, tag in ((axs[0], A, "1.8.2"), (axs[1], B, "1.9.0")):
+            big = max(nx.strongly_connected_components(G), key=len); xy = lambda n: P[idx[n]]
+            for a, b in G.edges:
+                h = a in big and b in big
+                ax.plot(*zip(xy(a), xy(b)), color=hot if h else line, lw=.9 if h else .4, alpha=.75 if h else .55, zorder=2 if h else 1)
+            n = [v for v in G if v not in big and idx[v] in P]          # files without any dependency have no position
+            ax.scatter(*zip(*map(xy, n)), s=9, color=dot, zorder=3, lw=0); ax.scatter(*zip(*map(xy, big)), s=30, color=hot, zorder=4, lw=0)
+            e = ("lib/helpers/errors.dart", "lib/main.dart")
+            if G.has_edge(*e):
+                ax.annotate("", xy(e[1]), xy(e[0]), arrowprops=dict(arrowstyle="-|>", color="white", lw=2.2, mutation_scale=16, shrinkA=2, shrinkB=2), zorder=6)
+                for v, dx, dy in ((e[0], 92, -58), (e[1], 92, 72)):
+                    ax.annotate(v.split("/")[-1], xy(v), (dx, dy), textcoords="offset points", ha="left", va="center", fontsize=10.5, weight="medium",
+                                color=ground, zorder=7, bbox=dict(boxstyle="round,pad=.3", fc="white", ec="none"),
+                                arrowprops=dict(arrowstyle="-", color="white", lw=.8, shrinkB=3))
+            ax.set_title(f"wger {tag}", loc="left", fontsize=11, color=dot, pad=27)
+            ax.text(0, 1.02, f"Largest cycle: {len(big)} files", transform=ax.transAxes, fontsize=15, weight="semibold", color="white", va="bottom")
+            x, y = zip(*P.values()); box = ax.get_window_extent(); h = (max(y) - min(y)) / 2 + .2; w = h * box.width / box.height
+            cx, cy = (min(x) + max(x)) / 2, (min(y) + max(y)) / 2; ax.set(xlim=(cx - w, cx + w), ylim=(cy - h, cy + h)); ax.axis("off")
+        f.savefig(f"{fig}/readme.png", dpi=200, facecolor=ground); plt.close(f)
+
+
+cycles(); effects(); layout = wger_layout(); wger(*layout); readme(*layout)
